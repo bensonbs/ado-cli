@@ -60,7 +60,7 @@ function replaceImagePlaceholders(text, urlsByName, width) {
   return out;
 }
 
-// Same rule as pm-req-audit card.py: make sure the URL carries fileName.
+// ADO only renders an attachment inline when its URL carries fileName; add it when missing.
 function attachmentUrlWithName(url, name) {
   return url.includes("fileName=") ? url : `${url}?fileName=${encodeURIComponent(name)}`;
 }
