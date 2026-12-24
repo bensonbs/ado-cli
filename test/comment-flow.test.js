@@ -21,7 +21,7 @@ function fakeAdo(handler) {
     });
   });
   return new Promise((resolve) => server.listen(0, "127.0.0.1", () => {
-    const ctx = { base: `http://127.0.0.1:${server.address().port}/org`, project: "IQ Tech", auth: "Basic x" };
+    const ctx = { base: `http://127.0.0.1:${server.address().port}/org`, project: "My Project", auth: "Basic x" };
     resolve({ ctx, calls, close: () => server.close() });
   }));
 }

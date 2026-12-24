@@ -7,13 +7,13 @@ test("macros are emitted unquoted", () => {
   assert.equal(wiqlValue("@CurrentIteration"), "@CurrentIteration");
   assert.equal(wiqlValue("@CurrentIteration + 1"), "@CurrentIteration + 1");
   assert.equal(wiqlValue("@Today - 7"), "@Today - 7");
-  assert.equal(wiqlValue("@CurrentIteration('[IQ Tech]\\VoAI Team')"), "@CurrentIteration('[IQ Tech]\\VoAI Team')");
+  assert.equal(wiqlValue("@CurrentIteration('[My Project]\\My Team')"), "@CurrentIteration('[My Project]\\My Team')");
   assert.equal(wiqlValue(" @Me "), "@Me");
 });
 
 test("plain values are quoted and escaped", () => {
-  assert.equal(wiqlValue("Sean Lin"), "'Sean Lin'");
-  assert.equal(wiqlValue("IQ Tech\\Sprint 2026-22"), "'IQ Tech\\Sprint 2026-22'");
+  assert.equal(wiqlValue("Jane Doe"), "'Jane Doe'");
+  assert.equal(wiqlValue("My Project\\Sprint 2026-22"), "'My Project\\Sprint 2026-22'");
   assert.equal(wiqlValue("O'Brien"), "'O''Brien'");
 });
 
